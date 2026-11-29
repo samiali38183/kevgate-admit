@@ -4,13 +4,13 @@
 [![e2e-kind](https://github.com/samiali38183/kevgate-admit/actions/workflows/e2e-kind.yml/badge.svg)](https://github.com/samiali38183/kevgate-admit/actions/workflows/e2e-kind.yml)
 [![security](https://github.com/samiali38183/kevgate-admit/actions/workflows/security.yml/badge.svg)](https://github.com/samiali38183/kevgate-admit/actions/workflows/security.yml)
 
-kevgate-admit is a Kubernetes validating admission webhook written in Go. Before a Pod, Deployment, StatefulSet, DaemonSet, Job or CronJob is created, it checks each container image and refuses the workload if the image has a vulnerability on CISA's Known Exploited Vulnerabilities (KEV) list, or a risk score above a limit set per namespace. It does not scan anything. It reads scan reports that something else produced and looks them up by image digest, never by tag.
+KEVGate Admit helps a Kubernetes cluster decide whether to accept a workload based on vulnerability scan results it already has. This Go webhook looks up reports by image digest, which identifies specific image content, rather than by a tag that can change. It checks images on creation and newly introduced images on update. It doesn't scan images or verify signatures on the images themselves.
 
-I built it to answer a practical question about admission control: what does the webhook trust, and what happens when it fails? So the work went into the parts around the decision. Reports can be required to carry an Ed25519 or ECDSA signature, and the policy file can be signed the same way, so a failed check never replaces the policy in force. Image references are parsed with the OCI grammar before any comparison. The kind cluster test also takes the webhook down and records what `failurePolicy: Fail` and `Ignore` each do. The risk score is the one used in [kevgate](https://github.com/samiali38183/kevgate), checked against the Python implementation on 1,000 generated vectors.
+The [namespace policy](docs/POLICY.md) can reject an image for a finding on CISA's Known Exploited Vulnerabilities (KEV) list or above a risk limit. In audit mode, it accepts the request and warns about policy violations. You can require signed scan reports and verify a signed policy file; a failed policy reload leaves the previous policy in force. See the [threat model](docs/THREAT_MODEL.md) for what those checks trust and the [kind test transcripts](docs/E2E.md) for examples of allow, deny, audit warnings, and what happens when Kubernetes can't reach the webhook.
 
 ![Result of the kind cluster test: five demo workloads applied, three denied, one allowed and one admitted with a warning in audit mode, then the outage test showing that failurePolicy Fail rejects new Pods while the webhook is down and Ignore lets a Pod through that the policy would deny.](docs/img/hero-e2e.png)
 
-*From the `e2e-kind` CI transcript in [docs/E2E.md](docs/E2E.md). The scan data is synthetic; the repository has no real scan data. `scripts/make_hero.py` redraws the image from the transcript.*
+*The kind demo uses synthetic scan reports. Separately, the [Trivy parser tests](internal/trivy/trivy_test.go) include a saved report from a real image scan. Neither is a production deployment.*
 
 ## Try it
 
