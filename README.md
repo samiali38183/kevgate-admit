@@ -55,6 +55,8 @@ kevgate-admit: request denied by policy (namespace "demo-enforce", scope "demo-e
 
 It does not scan images, does not verify image signatures (Kyverno `verifyImages` and the Sigstore policy-controller do that), and has no multi-replica or production design. The KEV catalog file is unsigned. The cert-manager TLS mode and the signed-policy path are not covered by the kind run. Everything runs in kind and Go tests; nothing here has been deployed to a production cluster. The full list is in [docs/USAGE.md](docs/USAGE.md#limitations).
 
+The optional KEVGate HTTP evidence provider does not return a scan timestamp or a detached report signature. `maxEvidenceAge` alone does not enforce freshness for HTTP evidence, and `requireSignedEvidence` treats HTTP results as missing evidence. Use signed local reports with a report timestamp when both checks are required.
+
 ## Docs
 
 [Usage and flags](docs/USAGE.md), [policy reference](docs/POLICY.md), [design notes](docs/DESIGN.md), [threat model](docs/THREAT_MODEL.md), [kind transcripts](docs/E2E.md), [changelog](CHANGELOG.md).
