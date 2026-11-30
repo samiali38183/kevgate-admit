@@ -1,8 +1,6 @@
 # kevgate-admit
 
 [![ci](https://github.com/samiali38183/kevgate-admit/actions/workflows/ci.yml/badge.svg)](https://github.com/samiali38183/kevgate-admit/actions/workflows/ci.yml)
-[![e2e-kind](https://github.com/samiali38183/kevgate-admit/actions/workflows/e2e-kind.yml/badge.svg)](https://github.com/samiali38183/kevgate-admit/actions/workflows/e2e-kind.yml)
-[![security](https://github.com/samiali38183/kevgate-admit/actions/workflows/security.yml/badge.svg)](https://github.com/samiali38183/kevgate-admit/actions/workflows/security.yml)
 
 KEVGate Admit helps a Kubernetes cluster decide whether to accept a workload based on vulnerability scan results it already has. This Go webhook looks up reports by image digest, which identifies specific image content, rather than by a tag that can change. It checks images on creation and newly introduced images on update. It doesn't scan images or verify signatures on the images themselves.
 
