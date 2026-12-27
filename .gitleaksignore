@@ -1,0 +1,5 @@
+# Historical false positive: GPG_KEY in this Trivy fixture is the public Python 3.9 release-signing
+# key fingerprint that the official python:3.9 image sets, not a credential. The current fixture no
+# longer contains it. Only these two findings in this one commit are ignored.
+150b51e2bd695e23e4a21aff71a6133bf7d611e6:internal/trivy/testdata/real-trivy-0.76.2-python-3.9-slim-bullseye.json:generic-api-key:55
+150b51e2bd695e23e4a21aff71a6133bf7d611e6:internal/trivy/testdata/real-trivy-0.76.2-python-3.9-slim-bullseye.json:generic-api-key:105
